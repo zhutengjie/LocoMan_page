@@ -3,6 +3,7 @@
 Project page for **LocoMan: A Large-Scale Dataset and Benchmark for Whole-Body Humanoid Loco-Manipulation**.
 
 - Website: https://zhutengjie.github.io/LocoMan_page/
+- Code: https://github.com/LocoManBench/LocoMan
 - Project video: https://youtu.be/-v33VeUnTGE
 
 This repository contains the static website and the media it uses. GitHub Pages serves the repository root on the `main` branch.
