@@ -8,3 +8,11 @@ Project page for **LocoMan: A Large-Scale Dataset and Benchmark for Whole-Body H
 This repository contains the static website and the media it uses. GitHub Pages serves the repository root on the `main` branch.
 
 Videos use H.264. Large publication copies are compressed; the full project video is also available on YouTube. The Noto Sans font license is included in `assets/fonts/OFL.txt`.
+
+## Author links
+
+Author links are maintained directly in the `.authors` section of `index.html`. Names with verified personal or university faculty pages open those pages in a new tab. Names without a confirmed matching homepage use `href="#top"`, returning to this project page in the same tab. Keep affiliation and contribution superscripts outside the name link.
+
+Linked pages (checked December 10, 2026): [Tengjie Zhu](https://zhutengjie.github.io/), [Tianshuo Yang](https://tianshuoy.github.io/), [Ping Luo](https://datascience.hku.hk/people/ping-luo/), [Xiaokang Yang](https://english.seiee.sjtu.edu.cn/english/detail/842_802.htm), [Liang Xu](https://liangxuy.github.io/), [Yichao Yan](https://daodaofr.github.io/), and [Yao Mu](https://yaomarkmu.github.io/).
+
+The remaining authors currently link to `#top`; replace their `href` values when their personal homepages are confirmed. Ping Luo uses his official HKU profile because his personal domain's HTTPS certificate could not be verified.

@@ -69,6 +69,7 @@ sup { margin-left: 2px; font-size: .65em; line-height: 0; vertical-align: super;
   line-height: 1.65;
 }
 .author, .affiliation { white-space: nowrap; }
+.author a { color: #2167ae; text-underline-offset: 4px; }
 .affiliations {
   display: flex;
   justify-content: center;
