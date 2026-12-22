@@ -16,11 +16,11 @@
   <meta property="og:description" content="A large-scale dataset and benchmark for whole-body humanoid loco-manipulation. Explore demonstrations, policy evaluations, and real-world transfer.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=author-links">
+  <link rel="stylesheet" href="styles.css?v=base-leaderboard">
   <script src="config.js" defer></script>
-  <script src="data.js?v=outcome-marks" defer></script>
+  <script src="data.js?v=base-leaderboard" defer></script>
   <script src="project-video.js?v=video-preview" defer></script>
-  <script src="app.js?v=video-preview" defer></script>
+  <script src="app.js?v=base-leaderboard" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -52,6 +52,7 @@
         <a class="resource-button" id="open-video" href="#project-video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg><span>Video</span></a>
         <a class="resource-button" href="https://github.com/LocoManBench/LocoMan" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5-6 7 6 7m8-14 6 7-6 7m-3-16-2 18"/></svg><span>Code</span></a>
         <a class="resource-button" href="https://huggingface.co/datasets/Zhutengjie/LocoMan" target="_blank" rel="noopener" title="Partial dataset release on Hugging Face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Data</span></a>
+        <a class="resource-button" href="#benchmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3v1a5 5 0 0 0 5 5m9-6h4v1a5 5 0 0 1-5 5m-4 3v5m-4 0h8"/></svg><span>Leaderboard</span></a>
       </div>
       <div class="hero-videos">
         <figure class="feature-video">
@@ -92,12 +93,99 @@
     </section>
 
     <section class="section container" id="benchmark" aria-labelledby="benchmark-heading">
-      <h2 id="benchmark-heading">Benchmark Results</h2>
-      <div class="table-scroll" role="region" aria-label="Benchmark scores; scroll horizontally on small screens" tabindex="0">
-        <table id="benchmark-table"><caption class="sr-only">Table 3. Policy comparison. Scores in percent. Sorted by Overall, highest first.</caption><thead><tr><th scope="col" class="rank-col">Rank</th><th scope="col" class="model-col">Policy</th><th scope="col" data-score-column="0" aria-sort="none"><button type="button" data-sort="0" aria-label="Rank by Lower-Body Control"><span>Lower-Body<br>Control</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></th><th scope="col" data-score-column="1" aria-sort="none"><button type="button" data-sort="1" aria-label="Rank by Postural Adaptation"><span>Postural<br>Adaptation</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></th><th scope="col" data-score-column="2" aria-sort="none"><button type="button" data-sort="2" aria-label="Rank by Whole-Body Coordination"><span>Whole-Body<br>Coordination</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></th><th scope="col" data-score-column="3" aria-sort="none"><button type="button" data-sort="3" aria-label="Rank by Upper-Body Manipulation"><span>Upper-Body<br>Manipulation</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></th><th scope="col" data-score-column="4" aria-sort="none"><button type="button" data-sort="4" aria-label="Rank by Bimanual Coordination"><span>Bimanual<br>Coordination</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></th><th scope="col" data-score-column="5" aria-sort="none"><button type="button" data-sort="5" aria-label="Rank by Long-Horizon Execution"><span>Long-Horizon<br>Execution</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></th><th scope="col" data-score-column="6" aria-sort="descending"><button type="button" data-sort="6" aria-label="Rank by Overall"><span>Overall</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></th></tr></thead><tbody><tr><td class="rank">1</td><th scope="row" class="policy-name">WB-WAM</th><td>85.68</td><td class="best-score">51.00</td><td class="best-score">55.67</td><td class="best-score">73.91</td><td class="best-score">59.78</td><td class="best-score">42.04</td><td class="best-score">62.95</td></tr><tr><td class="rank">2</td><th scope="row" class="policy-name">GR00T N1.7</th><td class="best-score">87.50</td><td>38.20</td><td>31.00</td><td>53.26</td><td>42.61</td><td>28.03</td><td>48.88</td></tr><tr><td class="rank">3</td><th scope="row" class="policy-name">π0.5</th><td>75.45</td><td>39.20</td><td>40.00</td><td>58.26</td><td>42.61</td><td>19.28</td><td>48.02</td></tr><tr><td class="rank">4</td><th scope="row" class="policy-name">MotionWAM</th><td>71.36</td><td>24.80</td><td>34.67</td><td>36.52</td><td>32.83</td><td>15.10</td><td>37.20</td></tr><tr><td class="rank">5</td><th scope="row" class="policy-name">OpenWAM</th><td>79.09</td><td>11.80</td><td>24.67</td><td>32.39</td><td>17.83</td><td>13.32</td><td>30.85</td></tr><tr><td class="rank">6</td><th scope="row" class="policy-name">Ψ0</th><td>80.23</td><td>11.00</td><td>22.33</td><td>25.87</td><td>8.70</td><td>10.08</td><td>27.28</td></tr></tbody></table>
+      <h2 id="benchmark-heading">LocoMan-Base Leaderboard</h2>
+      <div class="leaderboard-tools" hidden>
+        <div class="renderer-filter" role="group" aria-label="Filter by renderer">
+          <button type="button" data-filter="all" aria-pressed="true">All<span> renderers</span></button>
+          <button type="button" data-filter="3dgs" aria-pressed="false">3DGS</button>
+          <button type="button" data-filter="mujoco" aria-pressed="false">MuJoCo</button>
+        </div>
+        <button type="button" class="text-button" id="download-scores" aria-label="Download visible results as CSV">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          <span><span class="download-label">Download </span>CSV</span>
+        </button>
       </div>
 
-      <div class="rollouts" aria-labelledby="rollouts-heading">
+      <div class="leaderboard" data-renderer="3dgs">
+        <h3 id="gs-heading">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="3" r="1.8"/><circle cx="7" cy="6" r="1.6"/><circle cx="17" cy="6" r="1.6"/><circle cx="3" cy="9" r="1.4"/><circle cx="12" cy="9" r="1.8"/><circle cx="21" cy="9" r="1.4"/><circle cx="7" cy="12" r="1.6"/><circle cx="17" cy="12" r="1.6"/><circle cx="3" cy="15" r="1.4"/><circle cx="12" cy="15" r="1.8"/><circle cx="21" cy="15" r="1.4"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/><circle cx="12" cy="21" r="1.8"/></svg>
+          <strong>3DGS</strong> <span>3D Gaussian Splatting</span>
+        </h3>
+        <div class="table-scroll">
+          <table aria-labelledby="benchmark-heading gs-heading" aria-describedby="score-method">
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Model</th>
+                <th scope="col" aria-sort="descending">Overall</th>
+                <th scope="col">Bimanual Coordination</th>
+                <th scope="col">Long-Horizon Execution</th>
+                <th scope="col">Lower-Body Control</th>
+                <th scope="col">Postural Adaptation</th>
+                <th scope="col">Upper-Body Manipulation</th>
+                <th scope="col">Whole-Body Coordination</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <th scope="row">WB-WAM</th>
+                <td>53.56%</td>
+                <td>52.50%</td>
+                <td>56.39%</td>
+                <td>69.17%</td>
+                <td>50.00%</td>
+                <td>69.17%</td>
+                <td>24.17%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="leaderboard" data-renderer="mujoco">
+        <h3 id="mujoco-heading">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>
+          <strong>MuJoCo</strong> <span>Native rendering</span>
+        </h3>
+        <div class="table-scroll">
+          <table aria-labelledby="benchmark-heading mujoco-heading" aria-describedby="score-method mujoco-note">
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Model</th>
+                <th scope="col" aria-sort="descending">Overall</th>
+                <th scope="col">Bimanual Coordination</th>
+                <th scope="col">Long-Horizon Execution</th>
+                <th scope="col">Lower-Body Control</th>
+                <th scope="col">Postural Adaptation</th>
+                <th scope="col">Upper-Body Manipulation</th>
+                <th scope="col">Whole-Body Coordination</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <th scope="row">WB-WAM</th>
+                <td>55.92%</td>
+                <td>54.17%</td>
+                <td>59.66%</td>
+                <td>73.33%</td>
+                <td>68.33%</td>
+                <td>55.83%</td>
+                <td>24.17%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="mujoco-note">We excluded one WB-WAM trial in MuJoCo because of a runtime error.</p>
+      </div>
+
+      <p id="score-method"><strong>Overall</strong> is the equally weighted mean of the six category scores. We use average task progress for <strong>Long-Horizon Execution</strong> and full-task success rates for the other five categories.</p>
+    </section>
+
+    <section class="section" id="rollouts" aria-labelledby="rollouts-heading">
+      <div class="container">
         <h2 id="rollouts-heading">Policy Rollouts</h2>
         <div class="carousel" id="inference-carousel" role="region" aria-roledescription="carousel" aria-label="Policy rollouts" tabindex="0">
           <button class="carousel-arrow carousel-arrow-prev" type="button" data-carousel="inference" data-direction="-1" aria-label="Previous rollout column" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>

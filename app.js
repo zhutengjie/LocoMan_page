@@ -1,8 +1,6 @@
 (() => {
   'use strict';
-  const data = window.LOCOMAN;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const escape = value => String(value).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
   let activeDialog = null;
 
   function playVideo(video) {
@@ -163,23 +161,75 @@
   createCarousel('inference');
   bindVideos(document);
 
-  const table = document.getElementById('benchmark-table');
-  let sortedColumn = 6;
-  let descending = true;
-  const maxima = data.benchmark.columns.map((_, index) => Math.max(...data.benchmark.rows.map(row => row.scores[index])));
-  table.querySelectorAll('[data-sort]').forEach(button => {
-    button.addEventListener('click', () => {
-      const column = Number(button.dataset.sort);
-      descending = column === sortedColumn ? !descending : true;
-      sortedColumn = column;
-      const rows = [...data.benchmark.rows].sort((a,b) => (descending ? -1 : 1) * (a.scores[column] - b.scores[column]));
-      table.querySelector('tbody').innerHTML = rows.map((row,index) => `<tr><td class="rank">${index+1}</td><th scope="row" class="policy-name">${escape(row.name)}</th>${row.scores.map((score,i) => `<td${score === maxima[i] ? ' class="best-score"' : ''}>${score.toFixed(2)}</td>`).join('')}</tr>`).join('');
-      table.querySelectorAll('[data-score-column]').forEach(th => {
-        th.setAttribute('aria-sort', Number(th.dataset.scoreColumn) === column ? (descending ? 'descending' : 'ascending') : 'none');
+  // Keep the published percentages in the HTML, including the reported Overall.
+  function prepareLeaderboard(table) {
+    const headers = [...table.tHead.rows[0].cells];
+    const body = table.tBodies[0];
+    const rows = [...body.rows];
+    const metrics = headers.slice(2);
+    rows.forEach(row => {
+      metrics.forEach(header => {
+        const cell = row.cells[header.cellIndex];
+        cell.dataset.label = header.textContent;
+        cell.style.setProperty('--score', cell.textContent.trim());
       });
-      table.querySelector('caption').textContent = `Table 3. Policy comparison. Scores in percent. Sorted by ${data.benchmark.columns[column].label}, ${descending ? 'highest' : 'lowest'} first.`;
+    });
+    table.classList.add('has-scores');
+    if (rows.length < 2) return;
+
+    function sortBy(header, descending) {
+      const score = row => Number.parseFloat(row.cells[header.cellIndex].textContent);
+      rows.sort((a, b) => score(b) - score(a));
+      // Keep the highest score at rank 1 in either sort direction, including ties.
+      let rank = 1;
+      rows.forEach((row, index) => {
+        if (index && score(row) !== score(rows[index - 1])) rank = index + 1;
+        row.cells[0].textContent = rank;
+      });
+      body.append(...(descending ? rows : [...rows].reverse()));
+      metrics.forEach(column => column.removeAttribute('aria-sort'));
+      header.setAttribute('aria-sort', descending ? 'descending' : 'ascending');
+    }
+
+    metrics.forEach(header => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = header.textContent;
+      button.setAttribute('aria-label', `Sort by ${header.textContent}`);
+      button.addEventListener('click', () => sortBy(header, header.getAttribute('aria-sort') !== 'descending'));
+      header.replaceChildren(button);
+    });
+    sortBy(metrics[0], true);
+  }
+
+  const boards = [...document.querySelectorAll('.leaderboard')];
+  boards.forEach(board => prepareLeaderboard(board.querySelector('table')));
+  const filters = document.querySelectorAll('.renderer-filter button');
+  filters.forEach(button => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      boards.forEach(board => {
+        board.hidden = filter !== 'all' && board.dataset.renderer !== filter;
+      });
     });
   });
+  document.getElementById('download-scores').addEventListener('click', () => {
+    const visible = boards.filter(board => !board.hidden);
+    const values = row => [...row.cells].map(cell => cell.textContent.trim());
+    const lines = [['Renderer', ...values(visible[0].querySelector('thead tr'))]];
+    visible.forEach(board => {
+      const renderer = board.querySelector('h3 strong').textContent;
+      board.querySelectorAll('tbody tr').forEach(row => lines.push([renderer, ...values(row)]));
+    });
+    const csv = lines.map(line => line.map(value => `"${value.replaceAll('"', '""')}"`).join(',')).join('\r\n');
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
+    link.download = `locoman-base${visible.length === 1 ? '-' + visible[0].dataset.renderer : ''}.csv`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
+  document.querySelector('.leaderboard-tools').hidden = false;
 
   function openDialog(dialog) {
     activeDialog = dialog;

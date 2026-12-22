@@ -10,6 +10,12 @@ This repository contains the static website and the media it uses. GitHub Pages 
 
 Videos use H.264. Large publication copies are compressed; the full project video is also available on YouTube. The Noto Sans font license is included in `assets/fonts/OFL.txt`.
 
+## LocoMan-Base leaderboard
+
+Edit the two tables under `#benchmark` in `index.html`. Each renderer has its own `<tbody>`. To add a model, copy a row in the relevant table and update the rank, model name, and percentages in header order. Keep the columns in the same order for both renderers. The mobile labels, score bars, sorting, and CSV export use these tables directly.
+
+Use mean progress for Long-Horizon Execution and full-task success rates for the other five categories. Enter the reported Overall separately, since averaging the displayed percentages can introduce rounding errors. Each category has equal weight.
+
 ## Author links
 
 Author links are maintained directly in the `.authors` section of `index.html`. Names with verified personal or university faculty pages open those pages in a new tab. Names without a confirmed matching homepage use `href="#top"`, returning to this project page in the same tab. Keep affiliation and contribution superscripts outside the name link.
