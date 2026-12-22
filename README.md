@@ -12,7 +12,9 @@ Videos use H.264. Large publication copies are compressed; the full project vide
 
 ## LocoMan-Base leaderboard
 
-Edit the two tables under `#benchmark` in `index.html`. Each renderer has its own `<tbody>`. To add a model, copy a row in the relevant table and update the rank, model name, and percentages in header order. Keep the columns in the same order for both renderers. The mobile labels, score bars, sorting, and CSV export use these tables directly.
+Edit the two tables under `#benchmark` in `index.html`. Each renderer has its own `<tbody>`. To add a model, copy a row in the relevant table and update the rank, model link, and percentages in header order. Keep the columns in the same order for both renderers. The mobile labels, sorting, and CSV export use these tables directly.
+
+Link each model name to its official project or model page. Use the same URL in the leaderboard and video captions, with `target="_blank" rel="noopener noreferrer"`.
 
 Use mean progress for Long-Horizon Execution and full-task success rates for the other five categories. Enter the reported Overall separately, since averaging the displayed percentages can introduce rounding errors. Each category has equal weight.
 

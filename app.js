@@ -163,15 +163,12 @@
 
   // Keep the published percentages in the HTML, including the reported Overall.
   function prepareLeaderboard(table) {
-    const headers = [...table.tHead.rows[0].cells];
     const body = table.tBodies[0];
     const rows = [...body.rows];
-    const metrics = headers.slice(2);
+    const metrics = [...table.tHead.rows[0].cells].slice(2);
     rows.forEach(row => {
       metrics.forEach(header => {
-        const cell = row.cells[header.cellIndex];
-        cell.dataset.label = header.textContent;
-        cell.style.setProperty('--score', cell.textContent.trim());
+        row.cells[header.cellIndex].dataset.label = header.textContent;
       });
     });
     table.classList.add('has-scores');
@@ -219,7 +216,7 @@
     const values = row => [...row.cells].map(cell => cell.textContent.trim());
     const lines = [['Renderer', ...values(visible[0].querySelector('thead tr'))]];
     visible.forEach(board => {
-      const renderer = board.querySelector('h3 strong').textContent;
+      const renderer = board.querySelector('h3').textContent;
       board.querySelectorAll('tbody tr').forEach(row => lines.push([renderer, ...values(row)]));
     });
     const csv = lines.map(line => line.map(value => `"${value.replaceAll('"', '""')}"`).join(',')).join('\r\n');
